@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Thank you – Harshit Tiwari</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5fa;--surface:#fff;--ink:#14213d;--muted:#55627a;--line:#d9e0ec;--meta:#1877f2;--ok:#12805c;--goog:#e8a200}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1626;--surface:#16213a;--ink:#eef2fb;--muted:#9fb0cc;--line:#26345a;--meta:#4a97ff;--ok:#3ac792;--goog:#f5b82e}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif}
+.box{max-width:560px;width:100%;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--ok);border-radius:18px;padding:36px 28px}
+.tick{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700}
+h1{font:800 clamp(1.7rem,5vw,2.3rem)/1.15 "Bricolage Grotesque",system-ui,sans-serif;margin:18px 0 10px}
+p{margin:0;color:var(--muted)}
+ol{margin:22px 0;padding-left:20px}
+li{margin-bottom:10px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;background:var(--meta);color:#fff;font-weight:700;text-decoration:none;margin:6px 8px 0 0}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+</style>
+</head>
+<body>
+<main class="box">
+<div class="tick" aria-hidden="true">✓</div>
+<h1 id="h">Thank you!</h1>
+<p>Your details have reached me. I will contact you on WhatsApp within 24 hours.</p>
+<ol>
+<li>I review your business and your ad goal.</li>
+<li>I message you on the WhatsApp number you gave.</li>
+<li>We plan your tracking, campaigns and budget together.</li>
+</ol>
+<a class="btn" href="index.html">Back to home</a><a class="btn alt" href="https://wa.me/917400535767">Message me on WhatsApp</a>
+</main>
+<script>
+try{var n=(new URLSearchParams(location.search).get("n")||"").slice(0,40);if(n){document.getElementById("h").textContent="Thank you, "+n+"!"}}catch(e){}
+</script>
+</body>
+</html>
