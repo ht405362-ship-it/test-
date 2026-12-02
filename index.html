@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -164,7 +164,7 @@ footer a{color:#fff;font-weight:700}
 </div></footer>
 
 <script>
-var SCRIPT_URL="PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyeojtxIGhie1wo2dg0pPqJnxQjFHt9PD72zDSTq95uFTmA_PSW6ah6iFJutzljrA/exec";
 function send(d){
 if(SCRIPT_URL.indexOf("https://script.google.com/")!==0){return Promise.reject(new Error("setup"))}
 return fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})}
