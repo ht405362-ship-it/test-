@@ -1,11 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TPCMFM32"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Harshit Tiwari – Meta &amp; Google Ads Performance Marketer</title>
@@ -169,7 +164,7 @@ footer a{color:#fff;font-weight:700}
 </div></footer>
 
 <script>
-var SCRIPT_URL="https://script.google.com/macros/s/AKfycby0kiXYXHzrzA-qEsK8Nnd3Ia45kUV1eWkjGUIkbh9rO9ksupdK0cWgH0WFQryO_Bg/exec";
+var SCRIPT_URL="PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
 function send(d){
 if(SCRIPT_URL.indexOf("https://script.google.com/")!==0){return Promise.reject(new Error("setup"))}
 return fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})}
@@ -177,6 +172,7 @@ function fail(el,btn,label,err){btn.disabled=false;btn.textContent=label;
 el.textContent=(err&&err.message==="setup")?"The form is not connected to your sheet yet. Paste your Apps Script URL into SCRIPT_URL.":"Could not send. Check your internet and try again."}
 function thanks(box,name){box.textContent="";var h=document.createElement("h3");h.textContent="Thank you, "+name+"!";
 var t=document.createElement("p");t.className="note";t.style.fontSize="1rem";t.textContent="Your details are in. I will contact you on WhatsApp within 24 hours.";box.appendChild(h);box.appendChild(t)}
+function go(n){location.href="thank-you.html?n="+encodeURIComponent(n)}
 function inr(n){try{return "₹"+Math.round(n).toLocaleString("en-IN")}catch(e){return "₹"+Math.round(n)}}
 document.getElementById("leadForm").addEventListener("submit",function(e){
 e.preventDefault();
@@ -185,7 +181,7 @@ if(!n){er.textContent="Enter your name so I know who to reply to.";fn.focus();re
 if(p.length<10){er.textContent="Enter a valid 10-digit WhatsApp number.";fp.focus();return}
 er.textContent="";
 var f=this,b=f.querySelector("button"),lb=b.textContent;b.disabled=true;b.textContent="Sending…";
-send({source:"Landing page - hero form",name:n,phone:p,business:fb.value,budget:fm.value}).then(function(){thanks(f,n)}).catch(function(x){fail(er,b,lb,x)});
+send({source:"Landing page - hero form",name:n,phone:p,business:fb.value,budget:fm.value}).then(function(){go(n)}).catch(function(x){fail(er,b,lb,x)});
 });
 var sp=document.getElementById("spend"),ro=document.getElementById("roas");
 function calc(){var s=+sp.value,r=+ro.value;
@@ -213,8 +209,7 @@ var n=document.getElementById("jn").value.trim(),p=document.getElementById("jph"
 if(!n){je.textContent="Enter your name to book the call.";return}
 if(p.length<10){je.textContent="Enter a valid 10-digit WhatsApp number.";return}
 je.textContent="";var b=this,lb=b.textContent;b.disabled=true;b.textContent="Booking…";
-send({source:"Landing page - journey booking",name:n,phone:p,platform:ans.platform,goal:ans.goal,budget:ans.budget}).then(function(){
-document.getElementById("jr").classList.add("done");thanks(document.getElementById("jr"),n)}).catch(function(x){fail(je,b,lb,x)})};
+send({source:"Landing page - journey booking",name:n,phone:p,platform:ans.platform,goal:ans.goal,budget:ans.budget}).then(function(){go(n)}).catch(function(x){fail(je,b,lb,x)})};
 </script>
 </body>
 </html>
