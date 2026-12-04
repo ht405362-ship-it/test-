@@ -1,13 +1,15 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TPCMFM32"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* dataLayer + Google Tag Manager. No personal data (name or phone) is ever pushed. */
+window.dataLayer=window.dataLayer||[];
+dataLayer.push({event:"page_data",page_type:"landing_page",business_name:"Harshit Tiwari",services:"meta_ads,google_ads",page_language:"en"});
+var GTM_ID="GTM-TPCMFM32";
+if(GTM_ID){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i;f.parentNode.insertBefore(j,f)})(window,document,"script","dataLayer",GTM_ID)}
+</script>
 <title>Harshit Tiwari – Meta &amp; Google Ads Performance Marketer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -84,6 +86,8 @@ footer a{color:#fff;font-weight:700}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TPCMFM32" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
 <header class="hero">
 <div class="wrap">
 <nav><b>Harshit Tiwari</b><a class="btn alt" style="padding:9px 16px;color:#fff" href="#journey">Book a call</a></nav>
@@ -170,14 +174,17 @@ footer a{color:#fff;font-weight:700}
 
 <script>
 var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyeojtxIGhie1wo2dg0pPqJnxQjFHt9PD72zDSTq95uFTmA_PSW6ah6iFJutzljrA/exec";
-function send(d){
+function dl(o){window.dataLayer.push(o)}
+function send(d){window._lead=d;
 if(SCRIPT_URL.indexOf("https://script.google.com/")!==0){return Promise.reject(new Error("setup"))}
 return fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})}
 function fail(el,btn,label,err){btn.disabled=false;btn.textContent=label;
 el.textContent=(err&&err.message==="setup")?"The form is not connected to your sheet yet. Paste your Apps Script URL into SCRIPT_URL.":"Could not send. Check your internet and try again."}
 function thanks(box,name){box.textContent="";var h=document.createElement("h3");h.textContent="Thank you, "+name+"!";
 var t=document.createElement("p");t.className="note";t.style.fontSize="1rem";t.textContent="Your details are in. I will contact you on WhatsApp within 24 hours.";box.appendChild(h);box.appendChild(t)}
-function go(n){location.href="thank-you.html?n="+encodeURIComponent(n)}
+function go(n){var d=window._lead||{};
+dl({event:"generate_lead",form_id:d.source==="Landing page - hero form"?"hero_form":"journey_booking",lead_source:d.source||"",business_type:d.business||"",platform_interest:d.platform||"",goal:d.goal||"",monthly_budget:d.budget||""});
+setTimeout(function(){location.href="thank-you.html?n="+encodeURIComponent(n)},300)}
 function inr(n){try{return "₹"+Math.round(n).toLocaleString("en-IN")}catch(e){return "₹"+Math.round(n)}}
 document.getElementById("leadForm").addEventListener("submit",function(e){
 e.preventDefault();
@@ -196,11 +203,12 @@ document.getElementById("rd").textContent=inr(s*r);
 document.getElementById("rm").textContent=inr(s*r*30);
 document.getElementById("bar").style.width=Math.min(100,r/17.5*100)+"%"}
 sp.oninput=ro.oninput=calc;calc();
+sp.onchange=ro.onchange=function(){dl({event:"calculator_used",daily_spend:+sp.value,roas:+ro.value})};
 var st=0,ans={goal:"",platform:"",budget:""},panes=document.querySelectorAll("#jr .pane"),bars=document.querySelectorAll("#jr .steps i"),jb=document.getElementById("jb"),nx=document.getElementById("jn2"),je=document.getElementById("jerr");
 document.querySelectorAll("#jr .chips").forEach(function(c){c.addEventListener("click",function(e){
 var b=e.target.closest(".chip");if(!b)return;
 c.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false")});
-b.setAttribute("aria-pressed","true");ans[c.dataset.k]=b.textContent;je.textContent=""})});
+b.setAttribute("aria-pressed","true");ans[c.dataset.k]=b.textContent;dl({event:"journey_select",journey_question:c.dataset.k,journey_answer:b.textContent});je.textContent=""})});
 function show(){panes.forEach(function(p,i){p.classList.toggle("on",i===st)});
 bars.forEach(function(b,i){b.classList.toggle("on",i<=st)});
 jb.style.visibility=st?"visible":"hidden";nx.style.display=st===3?"none":"inline-block";
@@ -215,6 +223,15 @@ if(!n){je.textContent="Enter your name to book the call.";return}
 if(p.length<10){je.textContent="Enter a valid 10-digit WhatsApp number.";return}
 je.textContent="";var b=this,lb=b.textContent;b.disabled=true;b.textContent="Booking…";
 send({source:"Landing page - journey booking",name:n,phone:p,platform:ans.platform,goal:ans.goal,budget:ans.budget}).then(function(){go(n)}).catch(function(x){fail(je,b,lb,x)})};
+
+var started=false;
+document.getElementById("leadForm").addEventListener("focusin",function(){if(!started){started=true;dl({event:"form_start",form_id:"hero_form"})}});
+document.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"",m="";
+if(h.indexOf("wa.me")>-1)m="whatsapp";else if(h.indexOf("mailto:")===0)m="email";else if(h.indexOf("instagram.com")>-1)m="instagram";else if(h==="#journey")m="book_call_button";
+if(m)dl({event:"contact_click",contact_method:m})});
+var sd={25:0,50:0,75:0,90:0};
+addEventListener("scroll",function(){var h=document.documentElement,p=Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100);
+for(var k in sd){if(!sd[k]&&p>=+k){sd[k]=1;dl({event:"scroll_depth",percent_scrolled:+k})}}},{passive:true});
 </script>
 </body>
 </html>
