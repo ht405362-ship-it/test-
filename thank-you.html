@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TPCMFM32"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>V
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<script>
+/* dataLayer + Google Tag Manager. No personal data (name or phone) is ever pushed. */
+window.dataLayer=window.dataLayer||[];
+dataLayer.push({event:"page_data",page_type:"thank_you",business_name:"Harshit Tiwari",services:"meta_ads,google_ads",page_language:"en"});
+var GTM_ID="GTM-TPCMFM32";
+if(GTM_ID){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i;f.parentNode.insertBefore(j,f)})(window,document,"script","dataLayer",GTM_ID)}
+</script>
 <title>Thank you – Harshit Tiwari</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +29,8 @@ li{margin-bottom:10px}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TPCMFM32" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
 <main class="box">
 <div class="tick" aria-hidden="true">✓</div>
 <h1 id="h">Thank you!</h1>
@@ -39,6 +43,7 @@ li{margin-bottom:10px}
 <a class="btn" href="index.html">Back to home</a><a class="btn alt" href="https://wa.me/917400535767">Message me on WhatsApp</a>
 </main>
 <script>
+dataLayer.push({event:"thank_you_view",conversion:"lead"});
 try{var n=(new URLSearchParams(location.search).get("n")||"").slice(0,40);if(n){document.getElementById("h").textContent="Thank you, "+n+"!"}}catch(e){}
 </script>
 </body>
