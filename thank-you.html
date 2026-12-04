@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>
-/* dataLayer + Google Tag Manager. No personal data (name or phone) is ever pushed. */
+/* dataLayer + Google Tag Manager. thank_you_view carries user_data (name and phone) for ad conversion matching. */
 window.dataLayer=window.dataLayer||[];
 dataLayer.push({event:"page_data",page_type:"thank_you",business_name:"Harshit Tiwari",services:"meta_ads,google_ads",page_language:"en"});
 var GTM_ID="GTM-TPCMFM32";
@@ -43,7 +43,8 @@ li{margin-bottom:10px}
 <a class="btn" href="index.html">Back to home</a><a class="btn alt" href="https://wa.me/917400535767">Message me on WhatsApp</a>
 </main>
 <script>
-dataLayer.push({event:"thank_you_view",conversion:"lead"});
+var ud=null;try{ud=JSON.parse(sessionStorage.getItem("lead_ud")||"null");sessionStorage.removeItem("lead_ud")}catch(e){}
+var o={event:"thank_you_view",conversion:"lead"};if(ud)o.user_data=ud;dataLayer.push(o);
 try{var n=(new URLSearchParams(location.search).get("n")||"").slice(0,40);if(n){document.getElementById("h").textContent="Thank you, "+n+"!"}}catch(e){}
 </script>
 </body>
