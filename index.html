@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-/* dataLayer + Google Tag Manager. No personal data (name or phone) is ever pushed. */
+/* dataLayer + Google Tag Manager. generate_lead carries user_data (name and phone) for ad conversion matching. */
 window.dataLayer=window.dataLayer||[];
 dataLayer.push({event:"page_data",page_type:"landing_page",business_name:"Harshit Tiwari",services:"meta_ads,google_ads",page_language:"en"});
 var GTM_ID="GTM-TPCMFM32";
@@ -182,8 +182,11 @@ function fail(el,btn,label,err){btn.disabled=false;btn.textContent=label;
 el.textContent=(err&&err.message==="setup")?"The form is not connected to your sheet yet. Paste your Apps Script URL into SCRIPT_URL.":"Could not send. Check your internet and try again."}
 function thanks(box,name){box.textContent="";var h=document.createElement("h3");h.textContent="Thank you, "+name+"!";
 var t=document.createElement("p");t.className="note";t.style.fontSize="1rem";t.textContent="Your details are in. I will contact you on WhatsApp within 24 hours.";box.appendChild(h);box.appendChild(t)}
-function go(n){var d=window._lead||{};
-dl({event:"generate_lead",form_id:d.source==="Landing page - hero form"?"hero_form":"journey_booking",lead_source:d.source||"",business_type:d.business||"",platform_interest:d.platform||"",goal:d.goal||"",monthly_budget:d.budget||""});
+function userData(d){var p=String(d.phone||"").replace(/\D/g,"");if(p.length===10)p="91"+p;var nm=String(d.name||"").trim().split(/\s+/);
+return{phone_number:p?"+"+p:"",address:{first_name:nm[0]||"",last_name:nm.slice(1).join(" ")}}}
+function go(n){var d=window._lead||{},u=userData(d);
+dl({event:"generate_lead",form_id:d.source==="Landing page - hero form"?"hero_form":"journey_booking",lead_source:d.source||"",business_type:d.business||"",platform_interest:d.platform||"",goal:d.goal||"",monthly_budget:d.budget||"",user_data:u});
+try{sessionStorage.setItem("lead_ud",JSON.stringify(u))}catch(e){}
 setTimeout(function(){location.href="thank-you.html?n="+encodeURIComponent(n)},300)}
 function inr(n){try{return "₹"+Math.round(n).toLocaleString("en-IN")}catch(e){return "₹"+Math.round(n)}}
 document.getElementById("leadForm").addEventListener("submit",function(e){
